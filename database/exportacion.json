@@ -1,0 +1,13 @@
+{
+  "source_version": 21,
+  "source_commit": "d94f1b3ec34338e226b25e9002314d2816172620",
+  "exported_date": "2026-11-23",
+  "rows": {
+    "bookings": 12,
+    "notices": 4,
+    "occupied": 94,
+    "requests": 0,
+    "settings": 0
+  },
+  "notes": "Exportación paginada por tabla. El campo seed conserva la marca de programación inicial."
+}

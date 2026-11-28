@@ -1,0 +1,7 @@
+node_modules/
+.env
+frontend/dist/
+*.log
+/respaldo_sitio_original.zip
+/database/02_data.sql
+/database/nexo_qx_postgresql.sql

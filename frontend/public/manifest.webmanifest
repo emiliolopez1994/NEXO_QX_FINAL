@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "NEXO QX",
+  "short_name": "NEXO QX",
+  "description": "Red de espacios quirúrgicos en Quito. Compara clínicas y organiza tu próxima cirugía.",
+  "lang": "es-EC",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071A38",
+  "theme_color": "#071A38",
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "/icons/nexoqx-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/nexoqx-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/nexoqx-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

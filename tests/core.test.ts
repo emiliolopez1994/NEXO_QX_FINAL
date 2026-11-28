@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {centers,defaults,price} from '../shared/catalog';
+import {availableStarts} from '../shared/availability';
+import {normalize,filterTracking,trackingSteps,stageOf} from '../shared/tracking-model';
+import {hashPassword,verifyPassword} from '../backend/services/auth-service';
+test('catálogo y tarifa del quirófano conservados',()=>{assert.equal(centers.length,4);assert.equal(centers.reduce((n,c)=>n+c.rooms,0),6);const base=price('hemovida',120,[],defaults);assert.equal(base.lines.length,1);assert.equal(base.total,defaults.rates.hemovida*2);assert.ok(price('hemovida',120,['anesthesia'],defaults).total>base.total)});
+test('disponibilidad bloquea operación y preparación',()=>{const b={center:'hemovida',room:'1',date:'2099-01-01',start:'480',minutes:'120',status:'Confirmada',breakdown:JSON.stringify({turnover:30})};const slots=availableStarts([b],'hemovida',1,b.date,60,30,0);assert.ok(!slots.includes(480));assert.ok(!slots.includes(600));assert.ok(slots.includes(630));assert.ok(availableStarts([{...b,status:'Cancelada'}],'hemovida',1,b.date,60,30,0).includes(480))});
+test('seguimiento no afirma cirugía realizada ni cuenta seed',()=>{const b={id:'test',center:'hemovida',date:'2099-01-01',start:'480',minutes:'60',status:'Confirmada',seed:'0',procedure:'Cirugía',room:'1'};const rows=normalize([b,{...b,id:'seed',seed:'1'}],[],[],centers,[]);assert.equal(rows.length,1);assert.equal(stageOf('Confirmada'),'approved');assert.equal(trackingSteps(rows[0])[4].done,false);assert.equal(filterTracking(rows,{query:'no-existe',clinic:'',specialty:'',stage:'',from:'',to:''}).length,0)});
+test('contraseña cifrada y validación',()=>{const hash=hashPassword('contraseña-test-123');assert.notEqual(hash,'contraseña-test-123');assert.ok(verifyPassword('contraseña-test-123',hash));assert.ok(!verifyPassword('incorrecta',hash))});

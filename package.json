@@ -1,0 +1,41 @@
+{
+  "name": "nexo-qx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --import tsx --watch backend/index.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "node --import tsx backend/index.ts",
+    "db:check": "node --import tsx backend/scripts/db.ts check",
+    "db:init": "node --import tsx backend/scripts/db.ts init",
+    "db:import": "node --import tsx backend/scripts/db.ts import",
+    "admin:create": "node --import tsx backend/scripts/admin.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0",
+    "dotenv": "^17.2.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.31.0",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "vite": "8.0.13",
+    "@vitejs/plugin-react": "6.0.2",
+    "typescript": "5.9.3",
+    "@types/node": "^24.0.0",
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "concurrently": "^9.2.0"
+  }
+}

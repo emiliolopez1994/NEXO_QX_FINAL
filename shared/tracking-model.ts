@@ -1,0 +1,16 @@
+export const stages=['registered','review','approved','rejected','cancelled'] as const;
+export type Stage=typeof stages[number];
+export const labels:Record<Stage,string>={registered:'Solicitud registrada',review:'En revisión',approved:'Aprobada',rejected:'Rechazada',cancelled:'Cancelada'};
+export type TrackingEvent={id:string;key:string;from:Stage;to:Stage;at:string;actor:string;bookingId?:string};
+export type TrackingRecord={key:string;id:string;clinicId:string;clinic:string;procedure:string;specialty:string;doctor?:string;date:string;time:string;minutes?:number;room?:number;status:string;stage:Stage;total?:number;history:TrackingEvent[];isBooking:boolean;bookingId?:string};
+export function stageOf(s:string):Stage{return ['Confirmada','Aprobada'].includes(s)?'approved':s==='En revisión'?'review':s==='Rechazada'?'rejected':s==='Cancelada'?'cancelled':'registered'}
+export function allowed(r:TrackingRecord):Stage[]{return r.isBooking?(r.stage==='approved'?['cancelled']:[]):r.stage==='registered'?['review','rejected','cancelled']:r.stage==='review'?['approved','rejected','cancelled']:[]}
+export function normalize(bookings:any[],requests:any[],events:TrackingEvent[],centers:any[],procedures:any[]):TrackingRecord[]{
+ const links=new Map<string,string>();events.forEach(e=>{if(e.bookingId)links.set(e.key,e.bookingId)});const linked=new Set(links.values());
+ function make(r:any,key:string,isBooking:boolean):TrackingRecord{const c=centers.find(c=>c.id===r.center||c.id===r.clinic||c.name===r.clinic);return {key,id:r.id,clinicId:c?.id||'',clinic:c?.name||r.clinic||'Sin clínica',procedure:r.procedure||'',specialty:procedures.find(p=>p.name===r.procedure)?.specialty||'',doctor:r.doctor,date:r.date,time:isBooking?`${String(Math.floor(+r.start/60)).padStart(2,'0')}:${String(+r.start%60).padStart(2,'0')}`:r.time,minutes:isBooking?+r.minutes:undefined,room:isBooking?+r.room:undefined,status:r.status,stage:stageOf(r.status),total:r.total!=null&&r.total!==''&&Number.isFinite(+r.total)?+r.total:undefined,history:events.filter(e=>e.key===key),isBooking}}
+ const rows:TrackingRecord[]=requests.map(r=>{const key='request:'+r.id,bid=links.get(key),b=bookings.find(b=>b.id===bid);return {...make(b||r,key,!!b),id:r.id,bookingId:bid}});
+ for(const b of bookings)if(String(b.seed)==='0'&&!linked.has(b.id))rows.push(make(b,'booking:'+b.id,true));return rows.sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
+}
+export type Filters={query:string;clinic:string;specialty:string;stage:string;from:string;to:string};
+export function filterTracking(rows:TrackingRecord[],f:Filters){return f.from&&f.to&&f.from>f.to?[]:rows.filter(r=>(!f.query||[r.id,r.clinic,r.doctor,r.procedure].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&(!f.clinic||r.clinicId===f.clinic)&&(!f.specialty||r.specialty===f.specialty)&&(!f.stage||r.stage===f.stage)&&(!f.from||r.date>=f.from)&&(!f.to||r.date<=f.to))}
+export function trackingSteps(r:TrackingRecord){return [{label:'Solicitud ingresada',done:true},{label:'Revisión de disponibilidad',done:r.isBooking},{label:'Aprobación de la clínica',done:r.history.some(e=>e.to==='approved')},{label:'Preparación del quirófano',done:false},{label:'Cirugía realizada',done:false}]}

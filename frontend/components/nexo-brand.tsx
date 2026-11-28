@@ -1,0 +1,3 @@
+'use client';
+import {useId} from 'react';
+export default function NexoBrand(){const id=useId().replaceAll(':','');return <><svg className="nexo-mark" viewBox="0 0 64 48" fill="none" aria-hidden="true"><defs><linearGradient id={id} x1="5" y1="40" x2="57" y2="5" gradientUnits="userSpaceOnUse"><stop stopColor="#70D9F9"/><stop offset=".46" stopColor="#1269ED"/><stop offset="1" stopColor="#70D9F9"/></linearGradient></defs><path d="M5 41 22 9Q24 5 27 11L38 37Q40 42 43 36L59 7" stroke={`url(#${id})`} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/></svg><span className="nexo-word">Nexo<span>QX</span></span></>}
