@@ -1,5 +1,7 @@
 node_modules/
 .env
+/.env.example
+/DESPLIEGUE.md
 frontend/dist/
 *.log
 /respaldo_sitio_original.zip

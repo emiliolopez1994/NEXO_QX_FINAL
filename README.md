@@ -8,7 +8,6 @@ Usa Node.js 22.13 o superior y PostgreSQL 14 o superior. Abre PowerShell en la c
 
 ```powershell
 npm.cmd ci
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Si PostgreSQL 18 está en tu equipo y el servicio está detenido, puedes iniciarlo desde PowerShell como administrador.
@@ -19,7 +18,7 @@ Start-Service -Name postgresql-x64-18
 
 ### Conexión con PostgreSQL
 
-Para una instalación nueva, crea en pgAdmin una base dedicada con codificación UTF8. El usuario de la aplicación debe poder crear las tablas. El entorno local de este proyecto usa `nexo_qx3`. Para conectarte a otra base, cambia `PGDATABASE` en `.env`.
+Para una instalación nueva, crea en pgAdmin una base dedicada con codificación UTF8. El usuario de la aplicación debe poder crear las tablas. Crea un archivo `.env` junto a `package.json` y escribe cada variable como `NOMBRE=valor`. El entorno local de este proyecto usa `nexo_qx3`.
 
 | Variable | Valor en local |
 |---|---|
@@ -61,7 +60,7 @@ npm.cmd start
 
 Node sirve React y la API en [http://localhost:4000](http://localhost:4000). Si usas otro `PORT`, abre ese puerto en el navegador. Si configuraste `APP_ORIGIN`, debe corresponder a la dirección de la instancia compilada.
 
-Para un servidor Linux, consulta la [guía de despliegue](DESPLIEGUE.md). La API de agenda admite consultas y cambios sin una cuenta de Dashboard. Para usar datos reales, protege todo el sitio y la API con un control de acceso como el de la guía.
+La API de agenda admite consultas y cambios sin una cuenta de Dashboard. Para usar datos reales en un servidor, protege todo el sitio y la API con un control de acceso.
 
 ## Datos iniciales e histórico
 
