@@ -2,19 +2,6 @@
 
 Nexo QX reúne la disponibilidad, la cotización y la reserva de quirófanos de cuatro clínicas de Quito. El Dashboard permite revisar solicitudes y llevar el seguimiento de las reservas. La aplicación usa React, Node.js y PostgreSQL.
 
-## Desarrollo en Windows
-
-Usa Node.js 22.13 o superior y PostgreSQL 14 o superior. Abre PowerShell en la carpeta donde está `package.json`.
-
-```powershell
-npm.cmd ci
-```
-
-Si PostgreSQL 18 está en tu equipo y el servicio está detenido, puedes iniciarlo desde PowerShell como administrador.
-
-```powershell
-Start-Service -Name postgresql-x64-18
-```
 
 ### Conexión con PostgreSQL
 
