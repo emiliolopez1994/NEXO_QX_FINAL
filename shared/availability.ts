@@ -3,7 +3,7 @@ import {centers,hm} from './catalog';
 export function availableStarts(bookings:any[],center:string,room:number,date:string,minutes:number,turnover:number,now=Date.now()){
  return Array.from({length:24},(_,i)=>480+i*30).filter(start=>{
  if(start+minutes+turnover>1200||new Date(date+'T'+hm(start)+':00-05:00').getTime()<now)return false;
- return !bookings.some(b=>{if(b.center!==center||+b.room!==room||b.date!==date||b.status==='Cancelada')return false;let prep=turnover;try{prep=Number(JSON.parse(b.breakdown).turnover)||0}catch{}return start<+b.start + +b.minutes+prep&&start+minutes+turnover>+b.start})
+ return !bookings.some(b=>{if(b.center!==center||+b.room!==room||b.date!==date||['Cancelada','Rechazada'].includes(b.status))return false;let prep=turnover;try{prep=Number(JSON.parse(b.breakdown).turnover)||0}catch{}return start<+b.start + +b.minutes+prep&&start+minutes+turnover>+b.start})
  });
 }
 export function todayCapacity(bookings:any[],date:string,turnover:number,now=Date.now()){
