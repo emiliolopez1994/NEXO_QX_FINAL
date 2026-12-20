@@ -1,60 +1,49 @@
-main.access-screen,main.access-status {margin:0;max-width:none;width:100%;}
-main.access-screen {padding:0;}
-.access-screen {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(420px, 1fr);
-  min-height: 100svh;
-  background: #f7f9fc;
-  color: #0a1d39;
-}
-.access-visual {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 5rem;
-  padding: clamp(1.5rem, 5vw, 5rem);
-  color: white;
-  background: linear-gradient(0deg,#051934 1%,#061f40c9 33%,#09234733 72%,#051e38b3),url('/hemovida/real-quirofano-equipo.jpg') center / cover, #071a38;
-}
-.access-brand { display: flex; align-items: center; gap: .7rem; }
-.access-brand .nexo-mark { width: 3rem; }
-.access-brand .nexo-word {color:white;font-size:2rem;font-weight:800;letter-spacing:-.06em}
-.access-brand .nexo-word span,.access-caption h2 em{color:#7be9ed;font-style:normal}
-.access-caption h2{color:white}
-.access-caption>span{display:inline-flex;align-items:center;gap:10px}
-.access-caption>span:before{content:'';width:34px;height:2px;background:#65e3e9}
-.access-caption { max-width: 35rem; }
-.access-caption span { color: #8fdff8; font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
-.access-caption h2 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .98; letter-spacing: -.055em; margin: 1rem 0; }
-.access-caption p { max-width: 30rem; color: #e2edf9; font-size: clamp(1rem, 1.6vw, 1.3rem); }
-.access-panel { display: grid; place-items: center; padding: clamp(1rem, 5vw, 4rem); }
-.access-form { width: min(100%, 29rem); padding: clamp(1.4rem, 4vw, 2.6rem); background: white; border: 1px solid #e3eaf2; border-radius: 1.5rem; box-shadow: 0 22px 60px #0a1d390c; }
-.access-lock { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .9rem; color: #1257b4; background: #eaf3ff; }
-.access-form h1 { color: #0a1d39; margin: 1.1rem 0 .35rem; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.045em; }
-.access-form p { color: #465673; margin: 0 0 1.4rem; }
-.access-form label { display: block; margin: .95rem 0 .35rem; font-weight: 650; color: #0a1d39; }
-.access-form select,.access-form input { width: 100%; min-height: 3rem; padding: .7rem .9rem; color: #0a1d39; font: inherit; background: #fff; border: 1px solid #9aaac0; border-radius: .65rem; }
-.access-password { position: relative; }
-.access-form select { width: 100%; min-height: 3rem; padding: .7rem .9rem; font: inherit; color: #0a1d39; background: #fff; border: 1px solid #9aaac0; border-radius: .65rem; }
-.access-form button.access-return { border: 0; background: transparent; padding: .5rem 0; cursor: pointer; text-decoration: underline; }
-.access-password input { padding-right: 3.1rem; }
-.access-password button { display: grid; place-items: center; position: absolute; inset: .2rem .25rem .2rem auto; width: 2.6rem; color: #344867; background: transparent; border: 0; }
-.access-submit { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 1.35rem; padding: .85rem 1rem; min-height: 3rem; color: #fff; background: #1257b4; border: 0; border-radius: .65rem; font-weight: 750; }
-.access-submit:hover { background: #0c438f; }
-.access-submit:disabled { opacity: .7; }
-.access-screen :focus-visible { outline: 3px solid #1269ed; outline-offset: 3px; }
-.access-form .access-error { padding: .7rem; margin: .85rem 0 0; border-radius: .5rem; color: #9f2525; background: #fff0f0; }
-.access-return { display: inline-block; margin-top: 1rem; color: #1257b4; }
-.access-status { min-height: 100svh; display: grid; place-content: center; gap: 1rem; padding: 1.5rem; text-align: center; }
-.access-form .access-help{font-size:.82rem;margin:.6rem 0;color:#495e79;line-height:1.45}
-.access-password input[aria-invalid=true]{border-color:#bd3030}
-.access-form .access-return{display:block;text-align:center;margin:1.25rem auto 0;font-weight:650}
-.access-form .access-submit{background:linear-gradient(110deg,#0746a8,#086ed6);box-shadow:0 8px 20px #1269ed25}
-.access-form select{margin-top:.3rem}
-@media (max-width: 800px) {
-  .access-screen { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .access-visual { gap: 1.6rem; }
-  .access-caption h2 { font-size: 2rem; margin: .45rem 0; }
-  .access-caption p { margin: .45rem 0 0; }
-  .access-panel { align-items: start; padding-block: 1.35rem; }
+main.access-screen,main.access-status{margin:0;max-width:none;width:100%;min-height:100svh;color:#f6fbff;background:#030e21}
+.access-status{display:grid;place-content:center;text-align:center;gap:1rem}
+main.access-screen{display:grid;grid-template-columns:56% 44%;padding:0;background:radial-gradient(ellipse at 90% 42%,#0d3659,transparent 49%),#030e21;color-scheme:dark}
+.access-visual{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,5vw,92px) 0 clamp(85px,14vh,180px) 5vw;background:linear-gradient(90deg,#020d2244,transparent 60%,#030e21 100%),linear-gradient(15deg,#020e2499 12%,transparent 68%),url('/nexoqx-portada.png') 58% center/cover}
+.access-brand{display:flex;align-items:center;gap:10px}
+.access-brand .nexo-mark{width:54px}
+.access-brand .nexo-word{color:white;font-size:34px;letter-spacing:-2px;font-weight:800}
+.access-brand .nexo-word span{color:#ffcf78}
+.access-caption{margin-top:140px;text-shadow:0 3px 25px #000b}
+.access-caption>span,.access-lock{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:750;letter-spacing:.18em;color:#81e5ff;text-transform:uppercase}
+.access-caption>span:before{content:'';width:36px;height:2px;background:#ffce75}
+.access-caption h2{font-size:clamp(44px,5.8vw,103px);letter-spacing:-.055em;line-height:1;color:white;margin:20px 0}
+.access-caption em{color:#ffda91;font-style:normal}
+.access-caption p{font-size:clamp(16px,1.4vw,25px);color:#e7f5ff;margin:0;max-width:90%}
+.access-panel{display:grid;place-items:center;padding:32px 4vw 32px 1vw;background:linear-gradient(90deg,#030e21,transparent 62%)}
+.access-form{width:min(100%,470px);padding:clamp(26px,3.3vw,52px);background:linear-gradient(135deg,#103053db,#071933f2 72%);border:1px solid #8dd8ff38;border-top-color:#87d9ff78;box-shadow:0 28px 72px #0005,inset 0 1px 0 #c1f3ff18;border-radius:26px}
+.access-lock{font-size:10px;gap:8px}
+.access-form h1{font-size:clamp(30px,3.1vw,44px);line-height:1.15;margin:20px 0 8px;letter-spacing:-.045em;color:white}
+.access-form p{font-size:14px;color:#b6cce2;margin:0 0 26px;line-height:1.5}
+.access-form label{display:block;font-size:14px;color:#edf6ff;font-weight:600;margin:19px 0 8px}
+.access-form :is(input,select){width:100%;padding:12px 14px;font:inherit;font-size:15px;color:white;background:#04152c;border:1px solid #365370;min-height:51px;border-radius:12px}
+.access-form label :is(input,select){margin-top:7px}
+.access-form input::placeholder{color:#90aac2}
+.access-password{position:relative}
+.access-password>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#81badc;pointer-events:none}
+.access-password input{padding-inline:44px}
+.access-password button{position:absolute;inset:3px 3px 3px auto;width:42px;display:grid;place-items:center;color:#b6cee7;background:transparent;border:0}
+.access-form .access-submit{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:51px;margin-top:26px;font-weight:750;font-size:16px;color:#081933;background:linear-gradient(110deg,#ffe5a7,#ffbd54);border-radius:12px;border:0;box-shadow:0 7px 24px #ffbf501f}
+.access-submit:hover{filter:brightness(1.08)}
+.access-submit:disabled{opacity:.65}
+.access-switch{border-top:1px solid #89bce530;margin-top:25px;padding-top:21px;text-align:center;font-size:13px;color:#b6cce2}
+.access-form .access-return{font-weight:700;background:none;border:0;padding:4px;color:#82e4ff;display:inline-block;font-size:14px}
+.access-form a.access-return{margin-top:16px}
+.access-return:hover{text-decoration:underline}
+.access-form :focus-visible{outline:2px solid #62d8ff;outline-offset:3px}
+.access-form .access-error,.access-form .access-help{font-size:13px;margin:10px 0}
+.access-form .access-error{color:#ffc9ce;background:#561e35;padding:12px;border-radius:10px}
+.access-password input[aria-invalid=true]{border-color:#ff94a4}
+@media(max-width:850px){
+ main.access-screen{grid-template-columns:100%;grid-template-rows:auto 1fr}
+ .access-visual{padding:24px 6vw 48px;background:linear-gradient(0deg,#030e21,transparent 50%),linear-gradient(90deg,#030e21ce,transparent),url('/nexoqx-portada.png') center 18%/cover}
+ .access-caption{margin-top:35px}
+ .access-caption h2{font-size:clamp(34px,8vw,48px);margin:10px 0}
+ .access-caption p{font-size:14px;max-width:100%}
+ .access-brand .nexo-mark{width:40px}
+ .access-brand .nexo-word{font-size:27px}
+ .access-panel{padding:0 16px 24px;align-items:start;background:linear-gradient(#030e21,transparent)}
+ .access-form{padding:24px}
 }

@@ -1,6 +1,6 @@
 import {useEffect, useState, type FormEvent} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowRight, Eye, EyeOff, LockKeyhole} from 'lucide-react';
+import {ArrowRight, Eye, EyeOff, Mail, ShieldCheck, LockKeyhole} from 'lucide-react';
 import Nexo from './components/nexoqx';
 import NexoBrand from './components/nexo-brand';
 import PwaRegister from './components/pwa-register';
@@ -55,16 +55,16 @@ function Login({account}: {account: Account | null}) {
     </section>
     <section className="access-panel">
       <form className="access-form" onSubmit={submit}>
-        <div className="access-lock"><LockKeyhole size={22} aria-hidden="true"/></div>
+        <div className="access-lock"><ShieldCheck size={18} aria-hidden="true"/> Acceso seguro</div>
         <h1>{account ? 'Mi cuenta' : register?'Crear cuenta':'Iniciar sesión'}</h1>
         <p>{account ? account.name + ' · ' + roleNames[account.role] : 'Accede a tu espacio en Nexo QX.'}</p>
         {!account && <>
           {register && <><label>Nombre completo<input name="name" required maxLength={100} autoComplete="name"/></label><label>Tipo de cuenta<select name="role" value={role} onChange={e=>setRole(e.target.value)}><option value="doctor">Doctor</option><option value="clinic">Clínica</option></select></label>{role==='clinic'&&<><label>Clínica<select name="clinicId">{centers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label></>}</>}
           <label htmlFor="access-email">Correo electrónico</label>
-          <input id="access-email" name="email" type="email" autoComplete="username" required maxLength={254} placeholder="nombre@correo.com"/>
+          <div className="access-password"><Mail size={18}/><input id="access-email" name="email" type="email" autoComplete="username" required maxLength={254} placeholder="nombre@correo.com"/></div>
           <label htmlFor="access-password">Contraseña</label>
           <div className="access-password">
-            <input id="access-password" name="password" type={visible?'text':'password'} autoComplete={register?"new-password":"current-password"} aria-invalid={!!warning} aria-describedby={register?"password-help":undefined} onInvalid={()=>{if(register)warn(passwordHint)}} onBlur={e=>{if(register)warn(passwordError(e.currentTarget.value))}} onChange={e=>{if(register)warn(passwordError(e.currentTarget.value))}} required maxLength={256}/>
+            <LockKeyhole size={18}/><input id="access-password" placeholder={register?"Crea una contraseña":"Tu contraseña"} name="password" type={visible?'text':'password'} autoComplete={register?"new-password":"current-password"} aria-invalid={!!warning} aria-describedby={register?"password-help":undefined} onInvalid={()=>{if(register)warn(passwordHint)}} onBlur={e=>{if(register)warn(passwordError(e.currentTarget.value))}} onChange={e=>{if(register)warn(passwordError(e.currentTarget.value))}} required maxLength={256}/>
             <button type="button" aria-label={visible?'Ocultar contraseña':'Mostrar contraseña'} onClick={()=>setVisible(!visible)}>{visible?<EyeOff size={19}/>:<Eye size={19}/>}</button>
           </div>
         {register&&<p id="password-help" className={warning?'access-error':'access-help'} role={warning?'alert':undefined}>{warning||passwordHint}</p>}
@@ -72,7 +72,7 @@ function Login({account}: {account: Account | null}) {
         {pending&&<p role="status">Cuenta creada. Administración debe verificar tu vínculo con la clínica antes del primer ingreso.</p>}
         {error && <p className="access-error" role="alert">{error}</p>}
         <button className="access-submit" disabled={busy}>{busy?'Procesando…':account?'Cerrar sesión':register?'Registrarme':'Ingresar'}<ArrowRight size={18} aria-hidden="true"/></button>
-        {!account&&<button className="access-return" type="button" disabled={busy} onClick={()=>{setPending(false);setRegister(!register);warn('');setVisible(false);setError('')}}>{register?'Ya tengo cuenta':'Crear una cuenta'}</button>}
+        {!account&&<div className="access-switch">{register?"¿Ya estás registrado?":"¿Primera vez en Nexo QX?"} <button className="access-return" type="button" disabled={busy} onClick={()=>{setPending(false);setRegister(!register);warn('');setVisible(false);setError('')}}>{register?'Ya tengo cuenta':'Crear una cuenta'}</button></div>}
         {account && <a className="access-return" href="/">Volver a Nexo QX</a>}
       </form>
     </section>

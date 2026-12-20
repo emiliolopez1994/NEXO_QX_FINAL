@@ -16,7 +16,7 @@
   "database/01_schema.sql": "4021b37c398d28951f6eee45d6a7cd6a8464e99ced856ccc48f6e2b5ecfbeb4a",
   "database/exportacion.json": "861ed86cd48fdebdfe2e64dbc31588cb8cad72a65ae76a7b5dff056d9ec815d8",
   "frontend/index.html": "5599805e26d49e07b634a10c70111360cc7a00e87004cdcc330273a814fc3365",
-  "frontend/main.tsx": "db90149b1c2bd12d9a96a0c5ade96b19375357aaeeb1e077ae3a94b4a78ed355",
+  "frontend/main.tsx": "d43de226e6010e160b6a6de759d87b9acf26132b50f8f4af849ade1a7329b46d",
   "frontend/globals.css": "e32b6d6487fad1433f6724e14524ea39cee89a9b320841128d777b9753a07222",
   "backend/routes/api.ts": "75f2144463d6edc5be497c12b62ee2518c4b0b2c2ef2534557bd028df79d773a",
   "backend/middleware/auth.ts": "775f3f114f0f9d3cc23d1a497d2c27210a920f0a4185e55928559f29ec748eeb",
@@ -93,7 +93,7 @@
   "frontend/public/citimed/logo.png": "9e5e2a672a529d6957b097170ec89509a82772c6a6e048a16d873ac34094e013",
   "frontend/public/citimed/hero.jpg": "b1213704382f4fe5fb73a9d2656e10d8f925bf6ba15e7d3f9c9a3c940f32135c",
   "frontend/public/citimed/clinics.png": "d44e162c069dbc41e220712315db246107a9064016bfb0f9bca822df90e79a13",
-  "frontend/login.css": "fa44cfea81141bd97b16259bea9eb6ebac61c3ebeba603392fca171eeb777466",
+  "frontend/login.css": "136c7cd7eb233cad300b32f9555b2c09599d38051c7e64d84bbeaffb45852777",
   "shared/roles.ts": "af5aad0b41b05d5c0fc783ee15db9127ccd722ef9ffee5d9f613f6e55d38825a",
   "frontend/components/access-panel.tsx": "fdc9a5cad2cc196c62f9e8e00cbe20702fb25a4926c9e78a4764c4d4de2f3962",
   "backend/services/notice-service.ts": "e6bf1b86ea6ab40120162c1631ef862ba013692f378bf0c02613288b9cef5db4",
@@ -108,5 +108,6 @@
   "shared/comparison.ts": "dcfc0f475952f2dbfb45eb52f775bfa3a257aaf82f422769827148873580f715",
   "shared/password.ts": "a2ed3dfaa3c6bf899d23a42f5a58014ce842aaa814900a961c25ff561103f553",
   "tests/browser.ts": "7a09b9df69817b71f246192dea63fcb9d07e065046a5514aaa932ce67dbdb382",
-  "tests/comparison.test.ts": "b2325ddd23a63d2ce4bb851052840f1c0e3aefbdc95a54b781f608f81e700e7d"
+  "tests/comparison.test.ts": "b2325ddd23a63d2ce4bb851052840f1c0e3aefbdc95a54b781f608f81e700e7d",
+  "frontend/public/nexoqx-portada.png": "eb773840568a80709331f45ccd70bccd182d7a875b9ce9080badbb1720c73479"
 }
